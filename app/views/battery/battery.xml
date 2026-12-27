@@ -1,0 +1,38 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd"
+      navigatedTo="navigatedTo"
+      navigatingFrom="navigatingFrom"
+      class="page">
+  <Page.actionBar>
+    <ActionBar class="action-bar" title="{{ lang.pageTitle }}" android.iconVisibility="none">
+      <NavigationButton android.systemIcon="ic_menu_back" tap="back"/>
+    </ActionBar>
+  </Page.actionBar>
+  <ScrollView>
+    <StackLayout class="form">
+      <StackLayout class="input-field">
+        <Label class="text-small" textWrap="true" text="{{ lang.description }}" />
+      </StackLayout>
+
+      <StackLayout class="input-field">
+        <Label class="h2 fa" text="{{ '&#xf240; ' + lang.statusTitle }}" />
+        <Label class="text-medium font-weight-bold fa" textWrap="true" text="{{ (isUnrestricted ? '&#xf00c; ' : '&#xf071; ') + status }}" />
+      </StackLayout>
+
+      <StackLayout class="input-field">
+        <Label class="h2" text="{{ lang.stepsTitle }}" />
+        <Label class="text-small" textWrap="true" text="{{ lang.steps }}" />
+        <Button class="btn btn-outline btn-active text-uppercase fa m-t-10" text="{{ '&#xf013; ' + lang.openSettings }}" tap="openSettings" />
+      </StackLayout>
+
+      <StackLayout class="input-field" visibility="{{ hasVendorTip ? 'visible' : 'collapse' }}">
+        <Label class="h2" text="{{ lang.vendorTitle }}" />
+        <Label class="text-small" textWrap="true" text="{{ vendorTip }}" />
+      </StackLayout>
+
+      <StackLayout class="input-field">
+        <Label class="text-small font-italic" textWrap="true" text="{{ lang.guideDescription }}" />
+        <Button class="btn btn-outline btn-active text-uppercase fa m-t-10" text="{{ '&#xf08e; ' + lang.openGuide }}" tap="openGuide" />
+      </StackLayout>
+    </StackLayout>
+  </ScrollView>
+</Page>

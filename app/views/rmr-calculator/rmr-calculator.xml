@@ -1,0 +1,49 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" 
+      navigatedTo="navigatedTo" 
+      class="page">
+    <Page.actionBar>
+        <ActionBar class="action-bar" title="{{ language.pageTitle }}" android.iconVisibility="none">
+            <NavigationButton android.systemIcon="ic_menu_back" tap="back"/>
+        </ActionBar>
+    </Page.actionBar>
+    <GridLayout rows="*,auto">
+        <ScrollView row="0" >
+            <GridLayout class="form" rows="auto,auto,auto,auto,auto,auto">
+                <Label class="h2 text-center m-t-10" row="0" textWrap="true" text="{{ language.pageDescription }}" />
+                <StackLayout class="input-field" row="1">
+                    <Label class="h3" text="{{ language.weight }}" />
+                    <GridLayout rows="auto" columns="2*,1*">
+                        <TextField keyboardType="number" id="rmrWeight" col="0" class="input text-center-center" text="{{ rmrWeight }}" />
+                        <Label col="1" class="label text-left-center font-italic" text="{{ rmrUnitsWeight }}" />
+                    </GridLayout>
+                </StackLayout>
+                <StackLayout class="input-field" row="2">
+                    <Label class="h3" text="{{ language.height }}" />
+                    <GridLayout rows="auto" columns="2*,1*">
+                        <TextField keyboardType="number" id="rmrHeight" col="0" class="input text-center-center" text="{{ rmrHeight }}" />
+                        <Label col="1" class="label text-left-center font-italic" text="{{ rmrUnitsHeight }}" />
+                    </GridLayout>
+                </StackLayout>
+                <StackLayout class="input-field" row="3">
+                    <Label class="h3" text="{{ language.age }}" />
+                    <GridLayout rows="auto" columns="2*,1*">
+                        <TextField keyboardType="number" id="rmrAge" col="0" class="input text-center-center" text="{{ rmrAge }}" />
+                        <Label col="1" class="label text-left-center font-italic" text="{{ language.years }}" />
+                    </GridLayout>
+                </StackLayout>
+                <StackLayout class="input-field" row="4">
+                    <Label class="h3" text="{{ language.gender }}" />
+                    <GridLayout rows="auto" columns="*">
+                        <Label class="text-small text-primary text-left-center p-8" text="{{ rmrGender }}" tap="toggleGender" />
+                    </GridLayout>
+                </StackLayout>
+                <StackLayout class="input-field" row="5">
+                    <Label class="text-small font-italic fa" textWrap="true" text="{{ '&#xf05a; ' + language.formulaNote }}" />
+                </StackLayout>
+            </GridLayout>
+        </ScrollView>
+        <GridLayout class="input-field" row="1">
+            <Button class="btn btn-outline btn-active text-uppercase fa" text="{{ language.calcButton }}" tap="calculateRestingMetabolicRate" />
+        </GridLayout>
+    </GridLayout>
+</Page>

@@ -1,0 +1,37 @@
+// You can add your native dependencies here
+dependencies {
+//  implementation 'androidx.multidex:multidex:2.0.1'
+}
+
+android {
+  compileSdkVersion 36
+  buildToolsVersion "36"
+
+  defaultConfig {
+    applicationId = "org.nativescript.CalorieBurnCalculator"
+    minSdkVersion 24
+    targetSdkVersion 36
+
+    // Version Information
+    versionCode 38
+    versionName "1.6.0"
+
+    generatedDensities = []
+  }
+
+  // Release builds go to real phones, so they skip the x86 / x86_64 libraries
+  // (emulator only) and compress the native libraries in the APK. Each ABI
+  // carries ~20-30 MB of V8 runtime that is otherwise stored uncompressed.
+  // Debug builds keep all ABIs so they still run on the emulator.
+  // An explicit -Pabis=... from the command line still wins.
+  if (project.hasProperty("release") && !project.hasProperty("abis")) {
+    defaultConfig.ndk.abiFilters.clear()
+    defaultConfig.ndk.abiFilters.addAll(['armeabi-v7a', 'arm64-v8a'])
+
+    packaging {
+      jniLibs {
+        useLegacyPackaging = true
+      }
+    }
+  }
+}

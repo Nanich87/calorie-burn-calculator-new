@@ -1,0 +1,12 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" 
+      navigatedTo="navigatedTo"
+      class="page">
+  <Page.actionBar>
+      <ActionBar class="action-bar" title="{{ language.pageTitle }}" android.iconVisibility="none">
+          <NavigationButton android.systemIcon="ic_menu_back" tap="back"/>
+      </ActionBar>
+  </Page.actionBar>
+  <StackLayout class="form">
+    <HtmlView html="{{ language.pageContent }}" />
+  </StackLayout>
+</Page>

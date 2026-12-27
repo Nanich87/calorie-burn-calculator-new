@@ -1,0 +1,28 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd"
+      navigatedTo="navigatedTo"
+      class="page">
+  <Page.actionBar>
+    <ActionBar class="action-bar" title="{{ lang.pageTitle }}" android.iconVisibility="none">
+      <NavigationButton android.systemIcon="ic_menu_back" tap="back"/>
+    </ActionBar>
+  </Page.actionBar>
+  <GridLayout rows="auto,*">
+    <GridLayout row="0" class="m-5 p-l-5" rows="auto,auto" columns="auto,*">
+      <Label row="0" col="0" class="text-small text-left-center font-weight-bold" text="{{ lang.thisWeek + ':' }}" />
+      <Label row="0" col="1" class="text-small text-left-center m-l-5" textWrap="true" text="{{ weekSummary }}" />
+      <Label row="1" col="0" class="text-small text-left-center font-weight-bold" text="{{ lang.thisMonth + ':' }}" />
+      <Label row="1" col="1" class="text-small text-left-center m-l-5" textWrap="true" text="{{ monthSummary }}" />
+    </GridLayout>
+    <ListView row="1" class="list-group" items="{{ walks }}" visibility="{{ isEmpty ? 'collapse' : 'visible' }}">
+      <ListView.itemTemplate>
+        <GridLayout dataID="{{ id }}" class="list-group-item" rows="auto,auto" columns="1*,1*" tap="onWalkTap" longPress="onWalkLongPress">
+          <Label row="0" col="0" class="text-small text-left-center" text="{{ date }}" />
+          <Label row="1" col="0" class="text-small text-left-center" text="{{ duration }}" />
+          <Label row="0" col="1" class="text-medium text-right-center" text="{{ distance }}" />
+          <Label row="1" col="1" class="text-small text-right-center" text="{{ calories }}" />
+        </GridLayout>
+      </ListView.itemTemplate>
+    </ListView>
+    <Label row="1" class="text-small text-center-center p-20" textWrap="true" text="{{ lang.empty }}" visibility="{{ isLoaded &amp;&amp; isEmpty ? 'visible' : 'collapse' }}" />
+  </GridLayout>
+</Page>

@@ -1,0 +1,32 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" 
+      loaded="loaded" 
+      class="page">
+  <Page.actionBar>
+    <ActionBar class="action-bar" title="{{ language.pageTitle }}" android.iconVisibility="none">
+      <NavigationButton android.systemIcon="ic_menu_back" tap="back"/>
+      <ActionBar.actionItems>
+        <ActionItem tap="save"
+                    text="Save"
+                    ios.systemIcon="3" 
+                    ios.position="right"
+                    android.systemIcon="ic_menu_save" 
+                    android.position="actionBar" />
+      </ActionBar.actionItems>
+    </ActionBar>
+  </Page.actionBar>
+  <ScrollView row="0">
+    <StackLayout class="form" verticalAlign="top">
+      <StackLayout class="input-field">
+        <Label class="h2" text="{{ language.weightText }}" />
+        <GridLayout rows="auto" columns="2*,1*">
+          <TextField keyboardType="number" id="weight" col="0" class="input input-border text-center-center" text="{{ weight }}" />
+          <Label col="1" class="label text-left-center m-l-5 font-italic" text="{{ unitsWeight }}" />
+        </GridLayout>
+      </StackLayout>
+      <StackLayout class="input-field">
+        <Label class="h2" text="{{ language.date }}" />
+        <DatePicker id="datePicker" loaded="datePickerLoaded" verticalAlignment="center" horizontalAlignment="center"/>
+      </StackLayout>
+    </StackLayout>
+  </ScrollView>
+</Page>

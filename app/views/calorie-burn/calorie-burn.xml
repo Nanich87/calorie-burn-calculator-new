@@ -1,0 +1,23 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" 
+      loaded="loaded" 
+      class="page">
+  <Page.actionBar>
+      <ActionBar class="action-bar" title="{{ language.pageTitle }}" android.iconVisibility="none">
+          <NavigationButton android.systemIcon="ic_menu_back" tap="back"/>
+      </ActionBar>
+  </Page.actionBar>
+  <GridLayout rows="auto,auto,*" columns="1*,1*">
+    <Label row="0" col="0" class="h2 text-center-center" text="{{ language.distance }}" />
+    <Label row="0" col="1" class="h2 text-center-center" text="{{ distanceText + ' ' + unitsDistance }}" />
+    <Label row="1" col="0" class="h3 text-center-center" text="{{ language.surfaceGrade }}" />
+    <Label row="1" col="1" class="h3 text-center-center" text="{{ language.calories }}" />
+    <ListView row="2" colSpan="2" class="list-group" items="{{ surfaces }}">
+        <ListView.itemTemplate>
+            <GridLayout class="list-group-item" columns="1*,1*">
+                <Label class="text-center-center" col="0" text="{{ grade + ' %' }}" />
+                <Label class="text-center-center" col="1" text="{{ calories }}" />
+            </GridLayout>
+        </ListView.itemTemplate>
+    </ListView>
+  </GridLayout>
+</Page>

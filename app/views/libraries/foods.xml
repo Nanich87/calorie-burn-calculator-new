@@ -1,0 +1,28 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" 
+      loaded="loaded" 
+      class="page">
+  <Page.actionBar>
+      <ActionBar class="action-bar" title="{{ lang.pageTitle }}" android.iconVisibility="none">
+        <NavigationButton android.systemIcon="ic_menu_back" tap="back"/>
+        <ActionBar.actionItems>
+            <ActionItem tap="addFood"
+                        text="Add Food"
+                        ios.systemIcon="4" 
+                        ios.position="right"
+                        android.systemIcon="ic_menu_add" 
+                        android.position="actionBar" />
+        </ActionBar.actionItems>
+      </ActionBar>
+  </Page.actionBar>
+  <StackLayout orientation="vertical">
+    <ListView class="list-group" items="{{ foods }}">
+        <ListView.itemTemplate>
+            <GridLayout dataID="{{ id }}" dataName="{{ name }}" dataQuantity="{{ quantity }}" dataCalories="{{ calories }}" class="list-group-item" columns="2*,1*,1*" longPress="foodEntryLongPress">
+                <Label class="text-left-center" col="0" text="{{ name }}" />
+                <Label class="text-center-center" col="1" text="{{ quantity }}" />
+                <Label class="text-right-center" col="2" text="{{ calories + ' kcal' }}" />
+            </GridLayout>
+        </ListView.itemTemplate>
+    </ListView>
+  </StackLayout>
+</Page>

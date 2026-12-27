@@ -1,0 +1,75 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" 
+      navigatedTo="navigatedTo" 
+      class="page">
+  <Page.actionBar>
+    <ActionBar class="action-bar" title="{{ strings.pageTitle }}" android.iconVisibility="none">
+      <NavigationButton android.systemIcon="ic_menu_back" tap="back"/>
+      <ActionBar.actionItems>
+        <ActionItem tap="save"
+                    text="Save"
+                    ios.systemIcon="3" 
+                    ios.position="right"
+                    android.systemIcon="ic_menu_save" 
+                    android.position="actionBar" />
+        </ActionBar.actionItems>
+    </ActionBar>
+  </Page.actionBar>
+  <ScrollView>
+    <StackLayout class="form">
+      <StackLayout class="input-field">
+        <Label class="h2 fa" text="{{ '&#xf1fc; ' + strings.themeTitle }}" />
+        <GridLayout rows="auto" columns="2*,1*">
+          <Label class="label text-left-center font-italic" col="0" textWrap="true" text="{{ strings.themeDescription }}" />
+          <Switch id="theme-switch" class="switch" checked="false" col="1" />
+        </GridLayout>
+      </StackLayout>
+      <StackLayout class="input-field">
+        <Label class="h2 fa" text="{{ '&#xf201; ' + strings.progressTitle }}" />
+        <GridLayout rows="auto" columns="2*,1*">
+          <Label class="label text-left-center font-italic" col="0" textWrap="true" text="{{ strings.progressDescription }}" />
+          <TextField keyboardType="number" id="weightTrackerListSize" col="1" class="input input-border text-center-center" text="{{ weightTrackerListSize }}" />
+        </GridLayout>
+      </StackLayout>
+      <StackLayout class="input-field">
+        <Label class="h2 fa" text="{{ '&#xf124; ' + strings.gps }}" />
+        <GridLayout rows="auto" columns="2*,1*">
+          <Label class="label text-left-center font-italic" col="0" textWrap="true" text="{{ strings.accuracy }}" />
+          <TextField keyboardType="number" id="gpsDesiredAccuracy" col="1" class="input input-border text-center-center" text="{{ gpsDesiredAccuracy }}" />
+        </GridLayout>
+      </StackLayout>
+      <StackLayout class="input-field">
+        <Label class="h2 fa" text="{{ '&#xf279; ' + strings.map }}" />
+        <GridLayout rows="auto" columns="2*,1*">
+          <Label class="label text-left-center font-italic" col="0" textWrap="true" text="{{ strings.zoom }}" />
+          <TextField keyboardType="number" id="mapZoomLevel" col="1" class="input input-border text-center-center" text="{{ mapZoomLevel }}" />
+        </GridLayout>
+      </StackLayout>
+      <StackLayout class="input-field">
+        <Label class="h2 fa" text="{{ '&#xf240; ' + strings.backgroundTitle }}" />
+        <GridLayout rows="auto" columns="2*,1*">
+          <Label class="label text-left-center font-italic" col="0" textWrap="true" text="{{ batteryStatus }}" />
+          <Label class="text-small text-primary text-center-center" col="1" text="{{ strings.backgroundOpen }}" tap="openBatteryPage" />
+        </GridLayout>
+      </StackLayout>
+      <StackLayout rows="auto" class="input-field">
+        <GridLayout rows="auto" columns="2*,1*">
+          <Label class="h2 fa" col="0" text="{{ '&#xf24e; ' + strings.unitsTitle }}" />
+          <Label class="text-small text-primary text-center-center" col="1" text="{{ units }}" tap="toggleUnits" />
+        </GridLayout>
+      </StackLayout>
+      <StackLayout rows="auto" class="input-field">
+        <GridLayout rows="auto" columns="2*,1*">
+          <Label class="h2 fa" col="0" text="{{ '&#xf1ab; ' + strings.languageTitle }}" />
+          <Label class="text-small text-primary text-center-center" col="1" text="{{ language }}" tap="toggleLanguage" />
+        </GridLayout>
+      </StackLayout>
+      <StackLayout class="input-field">
+        <Label class="h2 fa" text="{{ '&#xf1c0; ' + strings.db.title }}" />
+        <GridLayout rows="auto" columns="1*,1*">
+          <Button col="0" class="btn btn-outline btn-active text-uppercase fa" text="{{ strings.db.buttonBackupTitle }}" tap="backupDatabase" />
+          <Button col="1" class="btn btn-outline btn-active text-uppercase fa" text="{{ strings.db.buttonRestoreTitle }}" tap="restoreDatabase" />
+        </GridLayout>
+      </StackLayout>
+    </StackLayout>
+  </ScrollView>
+</Page>

@@ -1,0 +1,47 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" 
+      xmlns:maps="@nativescript/google-maps"
+      navigatedTo="navigatedTo"
+      navigatingFrom="navigatingFrom" 
+      class="page">
+  <Page.actionBar>
+    <ActionBar class="action-bar" title="{{ lang.pageTitle }}" android.iconVisibility="none">
+      <NavigationButton android.systemIcon="ic_menu_back" tap="back"/>
+      <ActionBar.actionItems>
+        <ActionItem tap="history"
+                    text="History"
+                    visibility="{{ isTracking ? 'collapse' : 'visible' }}"
+                    ios.position="right"
+                    android.systemIcon="ic_menu_recent_history"
+                    android.position="actionBar" />
+        <ActionItem tap="share"
+                    text="Share"
+                    ios.systemIcon="9" 
+                    ios.position="right"
+                    android.systemIcon="ic_menu_share" 
+                    android.position="actionBar" />
+        </ActionBar.actionItems>
+    </ActionBar>
+  </Page.actionBar>
+  <GridLayout rows="auto,*,auto">
+    <GridLayout class="text-center-center m-5 p-l-5" row="0" rows="auto,auto,auto,auto,auto,auto,auto" columns="1*,1*">
+      <Label class="text-small text-left-center" row="0" col="0" textWrap="true" text="{{ lang.averageSpeed }}" />
+      <Label class="text-small text-left-center" row="0" col="1" textWrap="true" text="{{ lang.caloriesBurned }}" />
+      <Label class="text-extra-large text-left-center font-weight-bold" row="1" col="0" textWrap="true" text="{{ speedText }}" />
+      <Label class="text-extra-large text-left-center font-weight-bold" row="1" col="1" textWrap="true" text="{{ caloriesText }}" />
+      <Label class="text-small text-left-center" row="2" col="0" textWrap="true" text="{{ lang.totalDistance }}" />
+      <Label class="text-small text-left-center" row="2" col="1" textWrap="true" text="{{ lang.totalTime }}" />
+      <Label class="text-extra-large text-left-center font-weight-bold" row="3" col="0" textWrap="true" text="{{ distanceText }}" />
+      <Label class="text-extra-large text-left-center font-weight-bold" row="3" col="1" textWrap="true" text="{{ timeText }}" />
+      <Label class="text-small text-left-center" row="4" col="0" textWrap="true" text="{{ lang.startTime }}" />
+      <Label class="text-small text-left-center" row="4" col="1" textWrap="true" text="{{ lang.gpsAccuracy }}" />
+      <Label class="text-medium text-left-center font-weight-bold" row="5" col="0" textWrap="true" text="{{ startTimestamp }}" />
+      <Label class="text-extra-large text-left-center font-weight-bold" row="5" col="1" textWrap="true" text="{{ horizontalAccuracy }}" />
+      <Label class="text-small text-left-center font-italic fa m-t-5" row="6" col="0" colSpan="2" textWrap="true" text="{{ '&#xf071; ' + speedWarning }}" visibility="{{ speedWarning ? 'visible' : 'collapse' }}" />
+    </GridLayout>
+    <maps:MapView row="1" lat="{{ latitude }}" lng="{{ longitude }}" zoom="{{ zoom }}" ready="onMapReady" />
+    <GridLayout row="2" columns="1*,1*">
+      <Button class="btn btn-outline btn-active text-uppercase fa" col="0" text="{{ startButton }}" tap="start" />
+      <Button class="btn btn-outline btn-active text-uppercase fa" col="1" text="{{ lang.markerButton }}" tap="placeMarker" />
+    </GridLayout>
+  </GridLayout>
+</Page>

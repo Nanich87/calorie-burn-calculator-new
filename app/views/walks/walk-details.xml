@@ -1,0 +1,45 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd"
+      xmlns:maps="@nativescript/google-maps"
+      navigatedTo="navigatedTo"
+      navigatingFrom="navigatingFrom"
+      class="page">
+  <Page.actionBar>
+    <ActionBar class="action-bar" title="{{ lang.detailsTitle }}" android.iconVisibility="none">
+      <NavigationButton android.systemIcon="ic_menu_back" tap="back"/>
+      <ActionBar.actionItems>
+        <ActionItem tap="share"
+                    text="Share"
+                    ios.systemIcon="9"
+                    ios.position="right"
+                    android.systemIcon="ic_menu_share"
+                    android.position="actionBar" />
+        <ActionItem tap="exportGpx"
+                    text="{{ lang.exportGpx }}"
+                    ios.systemIcon="10"
+                    ios.position="right"
+                    android.systemIcon="ic_menu_save"
+                    android.position="actionBar" />
+        <ActionItem tap="deleteWalk"
+                    text="Delete"
+                    ios.systemIcon="16"
+                    ios.position="right"
+                    android.systemIcon="ic_menu_delete"
+                    android.position="actionBar" />
+      </ActionBar.actionItems>
+    </ActionBar>
+  </Page.actionBar>
+  <GridLayout rows="auto,*">
+    <GridLayout row="0" class="m-5 p-l-5" rows="auto,auto,auto,auto,auto" columns="1*,1*">
+      <Label row="0" col="0" colSpan="2" class="text-medium text-left-center font-weight-bold" text="{{ date }}" />
+      <Label row="1" col="0" class="text-small text-left-center" textWrap="true" text="{{ lang.distance }}" />
+      <Label row="1" col="1" class="text-small text-left-center" textWrap="true" text="{{ lang.duration }}" />
+      <Label row="2" col="0" class="text-extra-large text-left-center font-weight-bold" text="{{ distanceText }}" />
+      <Label row="2" col="1" class="text-extra-large text-left-center font-weight-bold" text="{{ durationText }}" />
+      <Label row="3" col="0" class="text-small text-left-center" textWrap="true" text="{{ lang.averageSpeed }}" />
+      <Label row="3" col="1" class="text-small text-left-center" textWrap="true" text="{{ lang.calories }}" />
+      <Label row="4" col="0" class="text-extra-large text-left-center font-weight-bold" text="{{ speed }}" />
+      <Label row="4" col="1" class="text-extra-large text-left-center font-weight-bold" text="{{ caloriesText }}" />
+    </GridLayout>
+    <maps:MapView row="1" ready="onMapReady" />
+  </GridLayout>
+</Page>

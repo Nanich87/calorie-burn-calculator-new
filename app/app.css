@@ -1,0 +1,338 @@
+@import '@nativescript/theme/css/core.compat.css';
+
+.ns-root {
+    font-size: 15;
+    color: #1F2933;
+    background-color: #F4F6F8;
+}
+
+Page,
+.page {
+    background-color: #F4F6F8;
+    color: #1F2933;
+}
+
+.fa {
+    font-family: FontAwesome, fontawesome-webfont, Verdana;
+}
+
+.action-bar {
+    background-color: #0F766E;
+    color: #FFFFFF;
+    font-size: 18;
+}
+
+.action-bar .action-item {
+    color: #FFFFFF;
+}
+
+.action-bar .text-small {
+    opacity: 0.8;
+}
+
+.btn.btn-action-bar {
+    background-color: transparent;
+    color: #FFFFFF;
+    border-color: transparent;
+    border-width: 0;
+    margin: 0;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+}
+
+TabView {
+    tab-background-color: #0F766E;
+    tab-text-color: #B7E0D9;
+    selected-tab-text-color: #FFFFFF;
+    android-selected-tab-highlight-color: #F97316;
+    tab-text-font-size: 14;
+}
+
+TabViewItem {
+    text-transform: none;
+}
+
+.h2 {
+    font-size: 20;
+    font-weight: bold;
+    color: #1F2933;
+    margin-bottom: 8;
+}
+
+.h3 {
+    font-size: 13;
+    font-weight: bold;
+    color: #64748B;
+    margin-bottom: 6;
+}
+
+.text-primary {
+    color: #0F766E;
+}
+
+.form {
+    padding: 8 16 16 16;
+}
+
+StackLayout.input-field,
+GridLayout.input-field {
+    margin: 10 0;
+}
+
+.input,
+.input-border {
+    background-color: #FFFFFF;
+    color: #1F2933;
+    placeholder-color: #94A3B8;
+    border-width: 1;
+    border-color: #E2E8F0;
+    border-radius: 12;
+    font-size: 18;
+    padding: 12 16;
+    margin: 0;
+}
+
+.input:focus,
+.input-border:focus {
+    border-color: #0F766E;
+}
+
+.input-field .label {
+    font-size: 15;
+    color: #64748B;
+    margin: 0 0 0 10;
+}
+
+.switch {
+    color: #CBD5E1;
+    background-color: #CBD5E1;
+}
+
+.switch[checked=true] {
+    color: #0F766E;
+    background-color: #0F766E;
+}
+
+.btn {
+    border-width: 0;
+    android-elevation: 0;
+    android-dynamic-elevation-offset: 0;
+    background-color: transparent;
+    color: #1F2933;
+}
+
+.btn.btn-outline {
+    background-color: #0F766E;
+    color: #FFFFFF;
+    height: 52;
+    border-radius: 26;
+    font-size: 15;
+    font-weight: bold;
+    text-transform: none;
+    margin: 8 16;
+}
+
+.btn.btn-outline:active {
+    background-color: #115E59;
+}
+
+ListView.list-group {
+    background-color: transparent;
+    separator-color: transparent;
+}
+
+.list-group .list-group-item {
+    background-color: #FFFFFF;
+    border-radius: 12;
+    margin: 4 12;
+    padding: 12 8;
+}
+
+.list-group .list-group-item:highlighted {
+    background-color: #E6F4F1;
+}
+
+.drawer-content {
+    background-color: #FFFFFF;
+    color: #1F2933;
+}
+
+.drawer-header {
+    background-color: #0F766E;
+    padding: 28 20 20 20;
+}
+
+.drawer-header-icon {
+    font-size: 30;
+    color: #F97316;
+    margin-bottom: 10;
+}
+
+.drawer-header-title {
+    font-size: 22;
+    font-weight: bold;
+    color: #FFFFFF;
+}
+
+.drawer-header-subtitle {
+    font-size: 14;
+    color: #B7E0D9;
+}
+
+.drawer-section {
+    font-size: 13;
+    font-weight: bold;
+    color: #0F766E;
+    padding: 18 20 6 20;
+}
+
+.btn.btn-nav-menu {
+    color: #1F2933;
+    font-size: 16;
+    height: 48;
+    margin: 0;
+    min-width: 0;
+    min-height: 0;
+    padding: 0 0 0 20;
+    text-align: left;
+}
+
+.btn.btn-nav-menu:active {
+    background-color: #E6F4F1;
+}
+
+.separator {
+    background-color: #EEF1F4;
+    height: 1;
+    margin: 0 20;
+}
+
+.text-small {
+    font-size: 14;
+}
+
+.text-small-medium {
+    font-size: 16;
+}
+
+.text-medium {
+    font-size: 18;
+}
+
+.text-medium-large {
+    font-size: 18;
+}
+
+.text-large {
+    font-size: 22;
+}
+
+.text-extra-large {
+    font-size: 26;
+}
+
+.text-left-center {
+    text-align: left;
+    vertical-align: center;
+}
+
+.text-center-center {
+    text-align: center;
+    vertical-align: center;
+}
+
+.text-right-center {
+    text-align: right;
+    vertical-align: center;
+}
+
+.ns-dark.ns-root,
+.ns-dark Page,
+.ns-dark .page {
+    background-color: #121417;
+    color: #E5E7EB;
+}
+
+.ns-dark .action-bar {
+    background-color: #1E2227;
+    color: #FFFFFF;
+}
+
+.ns-dark TabView {
+    tab-background-color: #1E2227;
+    tab-text-color: #9CA3AF;
+    selected-tab-text-color: #FFFFFF;
+    android-selected-tab-highlight-color: #2DD4BF;
+}
+
+.ns-dark .h2 {
+    color: #E5E7EB;
+}
+
+.ns-dark .h3,
+.ns-dark .input-field .label {
+    color: #9CA3AF;
+}
+
+.ns-dark .text-primary,
+.ns-dark .drawer-section {
+    color: #2DD4BF;
+}
+
+.ns-dark .input,
+.ns-dark .input-border {
+    background-color: #1E2227;
+    color: #E5E7EB;
+    placeholder-color: #6B7280;
+    border-color: #2D333B;
+}
+
+.ns-dark .input:focus,
+.ns-dark .input-border:focus {
+    border-color: #2DD4BF;
+}
+
+.ns-dark .btn {
+    color: #E5E7EB;
+}
+
+.ns-dark .btn.btn-outline {
+    color: #FFFFFF;
+}
+
+.ns-dark .btn.btn-action-bar {
+    color: #FFFFFF;
+}
+
+.ns-dark .list-group .list-group-item {
+    background-color: #1E2227;
+}
+
+.ns-dark .list-group .list-group-item:highlighted,
+.ns-dark .btn.btn-nav-menu:active {
+    background-color: #24332F;
+}
+
+.ns-dark .drawer-content {
+    background-color: #1E2227;
+    color: #E5E7EB;
+}
+
+.ns-dark .btn.btn-nav-menu {
+    color: #E5E7EB;
+}
+
+.ns-dark .separator {
+    background-color: #2D333B;
+}
+
+.ns-dark .switch {
+    color: #4B5563;
+    background-color: #4B5563;
+}
+
+.ns-dark .switch[checked=true] {
+    color: #2DD4BF;
+    background-color: #2DD4BF;
+}

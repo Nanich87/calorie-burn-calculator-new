@@ -1,0 +1,80 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" 
+      loaded="loaded" 
+      class="page">
+    <Page.actionBar>
+        <ActionBar class="action-bar" title="{{ language.pageTitle }}" android.iconVisibility="none">
+            <NavigationButton android.systemIcon="ic_menu_back" tap="back"/>
+        </ActionBar>
+    </Page.actionBar>
+    <GridLayout rows="*,auto">
+        <ScrollView row="0" >
+            <GridLayout class="form" rows="auto,auto,auto,auto,auto,auto,auto,auto">
+                <Label class="h2 text-center m-t-10" row="0" textWrap="true" text="{{ language.pageDescription }}" />
+                <StackLayout class="input-field" row="1">
+                    <Label class="h3" text="{{ language.weight }}" />
+                    <GridLayout rows="auto" columns="2*,1*">
+                        <TextField keyboardType="number" id="bfWeight" col="0" class="input text-center-center" text="{{ bfWeight }}" />
+                        <Label col="1" class="label text-left-center font-italic" text="{{ bfUnitsWeight }}" />
+                    </GridLayout>
+                </StackLayout>
+                <StackLayout class="input-field" row="2">
+                    <Label class="h3" text="{{ language.waist }}" />
+                    <GridLayout rows="auto" columns="2*,1*">
+                        <TextField keyboardType="number" id="bfWaist" col="0" class="input text-center-center" text="{{ bfWaist }}" />
+                        <Label col="1" class="label text-left-center font-italic" text="{{ bfUnitsWaist }}" />
+                    </GridLayout>
+                </StackLayout>
+                <StackLayout class="input-field" row="3" visibility="{{ isFemale ? 'visible' : 'collapse' }}">
+                    <Label class="h3" text="{{ language.wrist }}" />
+                    <GridLayout rows="auto" columns="2*,1*">
+                        <TextField keyboardType="number" id="bfWrist" col="0" class="input text-center-center" text="{{ bfWrist }}" />
+                        <Label col="1" class="label text-left-center font-italic" text="{{ bfUnitsWrist }}" />
+                    </GridLayout>
+                </StackLayout>
+                <StackLayout class="input-field" row="4" visibility="{{ isFemale ? 'visible' : 'collapse' }}">
+                    <Label class="h3" text="{{ language.hips }}" />
+                    <GridLayout rows="auto" columns="2*,1*">
+                        <TextField keyboardType="number" id="bfHips" col="0" class="input text-center-center" text="{{ bfHips }}" />
+                        <Label col="1" class="label text-left-center font-italic" text="{{ bfUnitsHips }}" />
+                    </GridLayout>
+                </StackLayout>
+                <StackLayout class="input-field" row="5" visibility="{{ isFemale ? 'visible' : 'collapse' }}">
+                    <Label class="h3" text="{{ language.forearm }}" />
+                    <GridLayout rows="auto" columns="2*,1*">
+                        <TextField keyboardType="number" id="bfForearm" col="0" class="input text-center-center" text="{{ bfForearm }}" />
+                        <Label col="1" class="label text-left-center font-italic" text="{{ bfUnitsForearm }}" />
+                    </GridLayout>
+                </StackLayout>
+                <StackLayout class="input-field" row="6">
+                    <Label class="h3" text="{{ language.gender }}" />
+                    <GridLayout rows="auto" columns="*">
+                        <Label class="text-small text-primary text-left-center p-8" text="{{ bfGender }}" tap="toggleGender" />
+                    </GridLayout>
+                </StackLayout>
+                <GridLayout row="7" rows="auto,auto,auto,auto,auto,auto" columns="1*,1*,1*">
+                      <Label row="0" col="0" class="text-left-center font-weight-bold" textWrap="true" text="{{ language.bf }}" />
+                      <Label row="0" col="1" class="text-left-center font-weight-bold" textWrap="true" text="{{ language.classificationWomen }}" />
+                      <Label row="0" col="2" class="text-left-center font-weight-bold" textWrap="true" text="{{ language.classificationMen }}" />
+                      <Label row="1" col="0" class="text-left-center" text="{{ language.bfOptions.a }}" />
+                      <Label row="1" col="1" class="text-left-center" text="10-12%" />
+                      <Label row="1" col="2" class="text-left-center" text="2-4%" />
+                      <Label row="2" col="0" class="text-left-center" text="{{ language.bfOptions.b }}" />
+                      <Label row="2" col="1" class="text-left-center" text="14-20%" />
+                      <Label row="2" col="2" class="text-left-center" text="6-13%" />
+                      <Label row="3" col="0" class="text-left-center" text="{{ language.bfOptions.c }}" />
+                      <Label row="3" col="1" class="text-left-center" text="21-24%" />
+                      <Label row="3" col="2" class="text-left-center" text="14-17%" />
+                      <Label row="4" col="0" class="text-left-center" text="{{ language.bfOptions.d }}" />
+                      <Label row="4" col="1" class="text-left-center" text="25-31%" />
+                      <Label row="4" col="2" class="text-left-center" text="18-25%" />
+                      <Label row="5" col="0" class="text-left-center" text="{{ language.bfOptions.e }}" />
+                      <Label row="5" col="1" class="text-left-center" text="32%+" />
+                      <Label row="5" col="2" class="text-left-center" text="25%+" />
+                </GridLayout>
+            </GridLayout>
+        </ScrollView>
+        <GridLayout class="input-field" row="1">
+            <Button class="btn btn-outline btn-active text-uppercase fa" text="{{ language.calcButton }}" tap="calculateBodyFatPercentage" />
+        </GridLayout>
+    </GridLayout>
+</Page>

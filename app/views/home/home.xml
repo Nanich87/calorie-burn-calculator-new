@@ -1,0 +1,189 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" 
+      xmlns:nsDrawer="nativescript-ui-sidedrawer"
+      xmlns:chart="nativescript-ui-chart"
+      loaded="loaded" class="page">
+  <Page.actionBar>
+    <ActionBar class="action-bar" android.iconVisibility="none">
+      <ActionBar.titleView>
+        <GridLayout rows="auto,auto" columns="auto,*">
+          <Button class="btn btn-active btn-action-bar text-large fa" style="width: 50;" rowSpan="2" row="0" col="0" text="&#xf0c9;" tap="toggleDrawer" />
+          <Label class="text-left-center text-medium" row="0" col="1" text="{{ lang.appTitle }}" />
+          <Label class="text-left-center text-small" row="1" col="1" text="{{ lang.appSubtitle }}" />
+        </GridLayout>
+      </ActionBar.titleView>
+      <ActionBar.actionItems>
+        <ActionItem tap="addWeight"
+                    text="Add Weight"
+                    ios.systemIcon="4" 
+                    ios.position="right"
+                    android.systemIcon="ic_menu_add" 
+                    android.position="actionBar" />
+        <ActionItem tap="track"
+                    text="Track"
+                    ios.systemIcon="17" 
+                    ios.position="right"
+                    android.systemIcon="ic_menu_mylocation" 
+                    android.position="actionBar" />
+        <ActionItem tap="settings"
+                    text="Settings"
+                    ios.systemIcon="2" 
+                    ios.position="right"
+                    android.systemIcon="ic_menu_preferences" 
+                    android.position="actionBar" />
+      </ActionBar.actionItems>
+    </ActionBar>
+  </Page.actionBar>
+  <nsDrawer:RadSideDrawer id="drawer">
+    <nsDrawer:RadSideDrawer.mainContent>
+      <TabView loaded="onTabViewLoaded">
+        <TabView.items>
+          <TabViewItem title="{{ lang.progressTabTitle }}">
+            <TabViewItem.view>
+              <GridLayout rows="*,auto" columns="3*,6*,3*">
+                <ListView row="0" colSpan="3" class="list-group" items="{{ myWeightList }}">
+                    <ListView.itemTemplate>
+                        <GridLayout dataID="{{ id }}" dataWeight="{{ weight }}" dataISODate="{{ isoDate }}" class="list-group-item" rows="auto,auto" columns="1*,1*" longPress="weightEntryLongPress">
+                            <Label class="text-center-center text-small" row="0" col="0" text="{{ date }}" />
+                            <Label class="text-center-center text-small" row="1" col="0" text="{{ time }}" />
+                            <Label class="text-center-center text-medium" row="0" col="1" text="{{ weight + ' ' + unitsWeight }}" />
+                            <Label class="text-center-center text-small" row="1" col="1" text="{{ (progress > 0 ? '+' : '') + progress }}" />
+                        </GridLayout>
+                    </ListView.itemTemplate>
+                </ListView>
+                <Button class="btn btn-outline btn-active text-uppercase fa" row="1" col="0" text="&#xf060;" tap="goPreviousPage" />
+                <Label class="text-medium text-center-center" row="1" col="1" text="{{ currentPage }}" />
+                <Button class="btn btn-outline btn-active text-uppercase fa" row="1" col="2" text="&#xf061;" tap="goNextPage" />
+              </GridLayout>
+            </TabViewItem.view>
+          </TabViewItem>
+          <TabViewItem title="{{ lang.statsTabTitle }}">
+            <TabViewItem.view>
+              <GridLayout rows="auto,1*">
+                <GridLayout row="0" class="m-t-5" columns="1*,1*,1*,1*">
+                    <Label class="text-center-center text-small text-primary p-t-10 p-b-8 fa" col="0" textWrap="true" tap="sortStatsByYear" text="{{ sortByYear }}" />
+                    <Label class="text-center-center text-small text-primary p-t-10 p-b-8 fa" col="1" textWrap="true" tap="sortStatsByMonth" text="{{ sortByMonth }}" />
+                    <Label class="text-center-center text-small text-primary p-t-10 p-b-8 fa" col="2" textWrap="true" tap="sortStatsByWeek" text="{{ sortByWeek }}" />
+                    <Label class="text-center-center text-small p-t-10 p-b-8" col="3" textWrap="true" text="{{ lang.averageWeight }}" />
+                </GridLayout>
+                <ListView row="1" class="list-group" items="{{ weightStats }}">
+                    <ListView.itemTemplate>
+                        <GridLayout class="list-group-item" columns="1*,1*,1*,1*">
+                            <Label class="text-center-center text-small" col="0" text="{{ year }}" />
+                            <Label class="text-center-center text-small" col="1" text="{{ month }}" />
+                            <Label class="text-center-center text-small" col="2" text="{{ week }}" />
+                            <Label class="text-center-center text-small" col="3" text="{{ weight }}" />
+                        </GridLayout>
+                    </ListView.itemTemplate>
+                </ListView>
+              </GridLayout>
+            </TabViewItem.view>
+          </TabViewItem>
+          <TabViewItem title="{{ lang.chartTabTitle }}">
+            <TabViewItem.view>
+              <StackLayout class="form">
+                <Label class="h2 text-center-center m-t-5" textWrap="true" text="{{ lang.chartDescription }}" />
+                <chart:RadCartesianChart class="m-t-10">
+                  <chart:RadCartesianChart.series>
+                    <chart:LineSeries
+                      items="{{ chartData }}"
+                      categoryProperty="week"
+                      valueProperty="weight"
+                      strokeColor="{{ chartColors.stroke }}"
+                      strokeWidth="3">
+                      <chart:LineSeries.horizontalAxis>
+                        <chart:CategoricalAxis labelFitMode="Rotate" labelTextColor="{{ chartColors.label }}" lineColor="{{ chartColors.line }}" />
+                      </chart:LineSeries.horizontalAxis>
+                      <chart:LineSeries.verticalAxis>
+                        <chart:LinearAxis labelLayoutMode="Outer" allowZoom="true" labelTextColor="{{ chartColors.label }}" lineColor="{{ chartColors.line }}" />
+                      </chart:LineSeries.verticalAxis>
+                    </chart:LineSeries>
+                  </chart:RadCartesianChart.series>
+                </chart:RadCartesianChart>
+              </StackLayout>
+            </TabViewItem.view>
+          </TabViewItem>
+          <TabViewItem title="{{ lang.calorieBurnTabTitle }}">
+            <TabViewItem.view>
+              <GridLayout rows="*,auto">
+                <ScrollView row="0" >
+                  <StackLayout class="form">
+                    <Label class="h2 text-center-center m-t-5" textWrap="true" text="{{ lang.calorieBurnTabDescription }}" />
+                    <StackLayout class="input-field">
+                      <Label class="h3" text="{{ lang.weight }}" />
+                      <GridLayout rows="auto" columns="2*,1*">
+                        <TextField keyboardType="number" id="walkingWeight" col="0" class="input input-border text-center" text="{{ walkingWeight }}" />
+                        <Label col="1" class="label text-left-center m-l-5 font-italic" text="{{ walkingUnitsWeight }}" />
+                      </GridLayout>
+                    </StackLayout>
+                    <StackLayout class="input-field">
+                      <Label class="h3" text="{{ lang.walkDistance }}" />
+                      <GridLayout rows="auto" columns="2*,1*">
+                        <TextField keyboardType="number" id="walkingDistance" col="0" class="input input-border text-center" text="{{ walkingDistance }}" />
+                        <Label col="1" class="label text-left-center m-l-5 font-italic" text="{{ walkingUnitsDistance }}" />
+                      </GridLayout>
+                    </StackLayout>
+                    <StackLayout class="input-field">
+                      <Label class="h3" text="{{ lang.walkTime }}" />
+                      <GridLayout rows="auto" columns="1*,1*">
+                        <TextField keyboardType="number" id="walkingMinutes" col="0" class="input input-border text-center" hint="{{ lang.minutes }}" text="{{ walkingMinutes }}" />
+                        <TextField keyboardType="number" id="walkingSeconds" col="1" class="input input-border text-center" hint="{{ lang.seconds }}" text="{{ walkingSeconds }}" />
+                      </GridLayout>
+                    </StackLayout>
+                  </StackLayout>
+                </ScrollView>
+                <StackLayout class="input-field" row="1">
+                  <Button class="btn btn-outline btn-active text-uppercase fa" text="{{ lang.calorieBurnButton }}" tap="calculateWalkingCalorieBurn" />
+                </StackLayout>
+              </GridLayout>
+            </TabViewItem.view>
+          </TabViewItem>
+        </TabView.items>
+      </TabView>
+    </nsDrawer:RadSideDrawer.mainContent>
+    <nsDrawer:RadSideDrawer.drawerContent>
+      <ScrollView class="drawer-content">
+        <StackLayout>
+          <StackLayout class="drawer-header">
+            <Label class="drawer-header-icon fa" text="&#xf06d;" />
+            <Label class="drawer-header-title" text="{{ lang.appTitle }}" />
+            <Label class="drawer-header-subtitle" text="{{ lang.appSubtitle }}" />
+          </StackLayout>
+          <StackLayout>
+            <Label class="drawer-section fa" text="{{ '&#xf1ec;  ' + lang.menu.calculators.title }}" />
+            <StackLayout orientation="vertical">
+              <Button class="btn btn-nav-menu" textWrap="true" text="{{ lang.menu.calculators.items.rmr }}" tap="rmrCalculator" />
+              <StackLayout class="separator" />
+            </StackLayout>
+            <StackLayout orientation="vertical">
+              <Button class="btn btn-nav-menu" textWrap="true" text="{{ lang.menu.calculators.items.bmr }}" tap="bmrCalculator" />
+              <StackLayout class="separator" />
+            </StackLayout>
+            <StackLayout orientation="vertical">
+              <Button class="btn btn-nav-menu" textWrap="true" text="{{ lang.menu.calculators.items.bmi }}" tap="bmiCalculator" />
+              <StackLayout class="separator" />
+            </StackLayout>
+            <StackLayout orientation="vertical">
+              <Button class="btn btn-nav-menu" textWrap="true" text="{{ lang.menu.calculators.items.bfp }}" tap="bfCalculator" />
+              <StackLayout class="separator" />
+            </StackLayout>
+            <Label class="drawer-section fa" text="{{ '&#xf02d;  ' + lang.menu.libraries.title }}" />
+            <StackLayout orientation="vertical">
+              <Button class="btn btn-nav-menu" textWrap="true" text="{{ lang.menu.libraries.items.foods }}" tap="foodLibrary" />
+              <StackLayout class="separator" />
+            </StackLayout>
+            <Label class="drawer-section fa" text="{{ '&#xf183;  ' + lang.menu.activity.title }}" />
+            <StackLayout orientation="vertical">
+              <Button class="btn btn-nav-menu" textWrap="true" text="{{ lang.menu.activity.items.walks }}" tap="walkHistory" />
+              <StackLayout class="separator" />
+            </StackLayout>
+            <Label class="drawer-section fa" text="{{ '&#xf015;  ' + lang.menu.home.title }}" />
+            <StackLayout orientation="vertical">
+              <Button class="btn btn-nav-menu" textWrap="true" text="{{ lang.menu.home.items.about }}" tap="about" />
+              <StackLayout class="separator" />
+            </StackLayout>
+          </StackLayout>
+        </StackLayout>
+      </ScrollView>
+    </nsDrawer:RadSideDrawer.drawerContent>
+  </nsDrawer:RadSideDrawer>
+</Page>

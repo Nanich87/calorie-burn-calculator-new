@@ -1,0 +1,33 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" 
+      loaded="loaded" 
+      class="page">
+  <Page.actionBar>
+    <ActionBar class="action-bar" title="{{ language.pageTitle }}" android.iconVisibility="none">
+      <NavigationButton android.systemIcon="ic_menu_back" tap="back"/>
+      <ActionBar.actionItems>
+        <ActionItem tap="save"
+                    text="Save"
+                    ios.systemIcon="3" 
+                    ios.position="right"
+                    android.systemIcon="ic_menu_save" 
+                    android.position="actionBar" />
+      </ActionBar.actionItems>
+    </ActionBar>
+  </Page.actionBar>
+  <ScrollView row="0">
+    <StackLayout class="form" verticalAlign="top">
+      <StackLayout class="input-field">
+        <Label class="h2" text="{{ language.name }}" />
+        <TextField id="name" hint="{{ language.nameHint }}" class="input input-border text-center-center" />
+      </StackLayout>
+      <StackLayout class="input-field">
+        <Label class="h2" text="{{ language.quantity }}" />
+        <TextField id="quantity" hint="{{ language.quantityHint }}" class="input input-border text-center-center" />
+      </StackLayout>
+      <StackLayout class="input-field">
+        <Label class="h2" text="{{ language.calories }}" />
+        <TextField keyboardType="number" hint="{{ language.caloriesHint }}" id="calories" class="input input-border text-center-center" />
+      </StackLayout>
+    </StackLayout>
+  </ScrollView>
+</Page>

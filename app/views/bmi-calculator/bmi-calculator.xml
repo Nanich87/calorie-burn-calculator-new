@@ -1,0 +1,45 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" 
+      loaded="loaded" 
+      class="page">
+    <Page.actionBar>
+        <ActionBar class="action-bar" title="{{ language.pageTitle }}" android.iconVisibility="none">
+            <NavigationButton android.systemIcon="ic_menu_back" tap="back"/>
+        </ActionBar>
+    </Page.actionBar>
+    <GridLayout rows="*,auto">
+        <ScrollView row="0" >
+            <GridLayout class="form" rows="auto,auto,auto,auto">
+                <Label class="h2 text-center m-t-10" row="0" textWrap="true" text="{{ language.pageDescription }}" />
+                <StackLayout class="input-field" row="1">
+                    <Label class="h3" text="{{ language.weight }}" />
+                    <GridLayout rows="auto" columns="2*,1*">
+                        <TextField keyboardType="number" id="bmiWeight" col="0" class="input text-center-center" text="{{ bmrWeight }}" />
+                        <Label col="1" class="label text-left-center font-italic" text="{{ bmiUnitsWeight }}" />
+                    </GridLayout>
+                </StackLayout>
+                <StackLayout class="input-field" row="2">
+                    <Label class="h3" text="{{ language.height }}" />
+                    <GridLayout rows="auto" columns="2*,1*">
+                        <TextField keyboardType="number" id="bmiHeight" col="0" class="input text-center-center" text="{{ bmrHeight }}" />
+                        <Label col="1" class="label text-left-center font-italic" text="{{ bmiUnitsHeight }}" />
+                    </GridLayout>
+                </StackLayout>
+                <GridLayout row="3" rows="auto,auto,auto,auto,auto" columns="1*,1*">
+                      <Label row="0" col="0" class="text-left-center font-weight-bold" text="{{ language.bmi }}" />
+                      <Label row="0" col="1" class="text-left-center font-weight-bold" text="{{ language.classification }}" />
+                      <Label row="1" col="0" class="text-left-center" text="{{ language.bmiOptions.a }}" />
+                      <Label row="1" col="1" class="text-left-center" text="{{ language.classificationOptions.a }}" />
+                      <Label row="2" col="0" class="text-left-center" text="{{ language.bmiOptions.b }}" />
+                      <Label row="2" col="1" class="text-left-center" text="{{ language.classificationOptions.b }}" />
+                      <Label row="3" col="0" class="text-left-center" text="{{ language.bmiOptions.c }}" />
+                      <Label row="3" col="1" class="text-left-center" text="{{ language.classificationOptions.c }}" />
+                      <Label row="4" col="0" class="text-left-center" text="{{ language.bmiOptions.d }}" />
+                      <Label row="4" col="1" class="text-left-center" text="{{ language.classificationOptions.d }}" />
+                </GridLayout>
+            </GridLayout>
+        </ScrollView>
+        <GridLayout class="input-field" row="1">
+            <Button class="btn btn-outline btn-active text-uppercase fa" text="{{ language.calcButton }}" tap="calculateBodyMassIndex" />
+        </GridLayout>
+    </GridLayout>
+</Page>
